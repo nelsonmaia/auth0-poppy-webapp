@@ -3,14 +3,18 @@ import { auth0 } from "@/lib/auth0";
 import { categories } from "@/lib/catalog";
 import CartBadge from "./CartBadge";
 import Logo from "./Logo";
+import AgentBanner from "./AgentBanner";
+import { getVisitor } from "@/lib/visitor";
 
 export default async function Header() {
-  const session = await auth0.getSession();
+  const [session, visitor] = await Promise.all([auth0.getSession(), getVisitor()]);
   const user = session?.user;
+  const guestAgent = visitor.kind === "agent" && visitor.state === "guest";
   const firstName = user?.given_name ?? user?.name?.split(" ")[0] ?? user?.nickname;
 
   return (
     <header className="site-header">
+      <AgentBanner visitor={visitor} />
       <div className="utility-bar">
         <div className="wrap utility-inner">
           <span>Free delivery on orders over £75</span>
@@ -38,6 +42,11 @@ export default async function Header() {
               )}
               <span className="hide-sm">Hej {firstName}!</span>
             </Link>
+          ) : guestAgent ? (
+            <span className="account-link" title="Agent guest">
+              <span className="avatar avatar-fallback avatar-agent">✦</span>
+              <span className="hide-sm">Agent guest</span>
+            </span>
           ) : (
             <a href="/auth/login" className="account-link">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>

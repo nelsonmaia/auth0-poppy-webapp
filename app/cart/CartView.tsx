@@ -6,7 +6,7 @@ import ProductArt from "@/components/ProductArt";
 import { formatPrice, getCategory, getProduct } from "@/lib/catalog";
 import { FREE_DELIVERY_OVER, priceCart } from "@/lib/orders";
 
-export default function CartView({ signedIn }: { signedIn: boolean }) {
+export default function CartView({ signedIn, agentGuest = false }: { signedIn: boolean; agentGuest?: boolean }) {
   const { lines, setQty, remove, ready } = useCart();
   const { subtotal } = priceCart(lines);
   const toFree = FREE_DELIVERY_OVER - subtotal;
@@ -66,6 +66,8 @@ export default function CartView({ signedIn }: { signedIn: boolean }) {
           <div className="sum-row sum-total"><span>Total</span><span>{formatPrice(subtotal)}</span></div>
           {signedIn ? (
             <Link href="/checkout" className="btn btn-primary btn-lg block">Continue to checkout</Link>
+          ) : agentGuest ? (
+            <p className="note">Your agent is shopping as a guest. Ask it to sign you in to Poppy Home, then check out.</p>
           ) : (
             <>
               <a href="/auth/login?returnTo=/checkout" className="btn btn-primary btn-lg block">Log in to check out</a>

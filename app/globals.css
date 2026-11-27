@@ -278,3 +278,10 @@ h2 { font-size: 1.6rem; margin: 0 0 1.2rem; }
   .promo { padding: 24px; }
   .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- personal agents ---------- */
+.agent-banner { font-size: .85rem; }
+.agent-guest { background: #fff3c4; color: #4a3b00; }
+.agent-in { background: #dff0e6; color: var(--green-dark); }
+.agent-inner { display: flex; gap: 10px; align-items: baseline; padding-top: 8px; padding-bottom: 8px; }
+.avatar-agent { background: var(--green); }

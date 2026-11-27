@@ -1,9 +1,9 @@
 import CartView from "./CartView";
-import { auth0 } from "@/lib/auth0";
+import { getVisitor } from "@/lib/visitor";
 
 export const metadata = { title: "Shopping bag — Poppy Home" };
 
 export default async function CartPage() {
-  const session = await auth0.getSession();
-  return <CartView signedIn={!!session} />;
+  const v = await getVisitor();
+  return <CartView signedIn={v.signedIn} agentGuest={v.kind === "agent" && v.state === "guest"} />;
 }

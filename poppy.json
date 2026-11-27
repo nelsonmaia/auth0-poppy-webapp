@@ -1,0 +1,29 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "Poppy Home",
+    "domain": "poppy-home.vercel.app"
+  },
+  "auth": {
+    "issuer": "https://lozano.jp.auth0.com/",
+    "scopes": {
+      "account:read": "See your Poppy Home profile",
+      "orders:write": "Place orders on your behalf"
+    },
+    "scope_hints": {
+      "account:read": { "changes": false, "personal_data": true },
+      "orders:write": { "changes": true, "personal_data": true }
+    }
+  },
+  "apis": [
+    {
+      "type": "openapi",
+      "url": "https://poppy-home.vercel.app/openapi.json",
+      "description": "Browse the Poppy Home catalogue, price a basket and place orders."
+    }
+  ],
+  "web": {
+    "browser_session_endpoint": "https://lozano.jp.auth0.com/poppy/dNkyJyIzwgkX1NtbxCLZdW2px1PvsIdR/browser-session",
+    "unscoped": true
+  }
+}
